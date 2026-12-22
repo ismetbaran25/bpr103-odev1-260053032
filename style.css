@@ -1,0 +1,1061 @@
+/* =========================================================
+   1. DEGISKENLER
+   Renk kodlari yalnizca bu bolumde (:root ve .koyu) yazilir.
+   Tasarim dili: beyaz zemin, siyah ve canli sari vurgu.
+   ========================================================= */
+:root {
+  --ana-renk: #111111;
+  --ikincil-renk: #f3c600;
+  --ikincil-acik: #fff2aa;
+  --metin: #1a1a1a;
+  --soluk-metin: #5c5c5c;
+  --arka-plan: #ffffff;
+  --bolum-arka: #f9f9f5;
+  --kart-arka-plan: #ffffff;
+  --kenarlik: #e6e3d6;
+  --buton-yazi: #ffffff;
+  --sari-uzeri-yazi: #111111;
+  --alt-bilgi-arka: #0d0d0d;
+  --alt-bilgi-yazi: #f5f5f5;
+  --basari: #1b6e34;
+  --basari-arka: #e1f3e6;
+  --hata: #b3261e;
+  --hata-arka: #fde8e6;
+  --odak: #111111;
+  --golge: rgba(0, 0, 0, 0.08);
+  --karsilama-kutu: rgba(255, 255, 255, 0.92);
+  --takvim-simgesi: none;
+
+  --bosluk-kucuk: 0.5rem;
+  --bosluk: 1rem;
+  --bosluk-buyuk: 2rem;
+  --bosluk-bolum: 4rem;
+  --kose: 6px;
+  --kose-kucuk: 4px;
+  --kose-hap: 999px;
+  --icerik-genislik: 75rem;
+}
+
+/* Koyu tema yalnizca degiskenlerin degerlerini degistirir */
+.koyu {
+  --ana-renk: #f3c600;
+  --ikincil-renk: #f3c600;
+  --ikincil-acik: #3a320a;
+  --metin: #f2f2ee;
+  --soluk-metin: #b9b9b0;
+  --arka-plan: #0d0d0d;
+  --bolum-arka: #161616;
+  --kart-arka-plan: #1c1c1c;
+  --kenarlik: #333333;
+  --buton-yazi: #111111;
+  --sari-uzeri-yazi: #111111;
+  --alt-bilgi-arka: #000000;
+  --alt-bilgi-yazi: #f5f5f5;
+  --basari: #8be0a4;
+  --basari-arka: #143520;
+  --hata: #ff8a80;
+  --hata-arka: #3d1714;
+  --odak: #f3c600;
+  --golge: rgba(0, 0, 0, 0.6);
+  --karsilama-kutu: rgba(13, 13, 13, 0.9);
+  --takvim-simgesi: invert(1);
+}
+
+/* =========================================================
+   2. TEMEL AYARLAR
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--metin);
+  background-color: var(--arka-plan);
+  overflow-wrap: break-word;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* =========================================================
+   3. GENEL OGELER
+   ========================================================= */
+h1,
+h2,
+h3 {
+  font-family: "Bai Jamjuree", system-ui, sans-serif;
+  line-height: 1.15;
+  margin: 0 0 var(--bosluk);
+}
+
+h1 {
+  font-size: 2.5rem;
+  font-weight: 300;
+}
+
+h2 {
+  font-size: 2rem;
+  font-weight: 300;
+}
+
+h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+p {
+  margin: 0 0 var(--bosluk);
+}
+
+a {
+  color: var(--metin);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--ikincil-renk);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+a:hover {
+  background-color: var(--ikincil-acik);
+}
+
+address {
+  font-style: normal;
+}
+
+/* Klavyeyle gezinirken odak her zaman gorunsun */
+a:focus,
+button:focus,
+input:focus,
+textarea:focus {
+  outline: 3px solid var(--odak);
+  outline-offset: 3px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+input,
+textarea {
+  font: inherit;
+  font-size: 1rem;
+  color: var(--metin);
+  background-color: var(--kart-arka-plan);
+  border: 1px solid var(--kenarlik);
+  border-radius: var(--kose);
+  padding: 0.65rem 0.8rem;
+  width: 100%;
+}
+
+/* Koyu temada tarih kutusundaki takvim simgesi acik renge doner */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: var(--takvim-simgesi);
+  cursor: pointer;
+}
+
+input:hover,
+textarea:hover {
+  border-color: var(--ana-renk);
+}
+
+label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* =========================================================
+   4. BOLUMLER VE BILESENLER
+   ========================================================= */
+
+/* --- Kapsayici: icerigi ortalar --- */
+.kapsayici {
+  max-width: var(--icerik-genislik);
+  margin: 0 auto;
+  padding: var(--bosluk-buyuk) var(--bosluk);
+}
+
+.bolum {
+  margin-bottom: var(--bosluk-bolum);
+}
+
+.sayfa-giris {
+  color: var(--soluk-metin);
+}
+
+/* --- Ust cubuk --- */
+.ust-cubuk {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--arka-plan);
+  border-bottom: 1px solid var(--kenarlik);
+}
+
+.ust-cubuk-ic {
+  max-width: var(--icerik-genislik);
+  margin: 0 auto;
+  padding: 0.75rem var(--bosluk);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bosluk-kucuk);
+}
+
+.logo {
+  font-family: "Bai Jamjuree", system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--metin);
+  text-decoration: none;
+}
+
+.logo:hover {
+  background-color: transparent;
+}
+
+/* Logonun onundeki sari nokta */
+.logo::before {
+  content: "";
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-right: 0.3rem;
+  border-radius: 50%;
+  background-color: var(--ikincil-renk);
+}
+
+.ust-butonlar {
+  display: flex;
+  gap: var(--bosluk-kucuk);
+}
+
+/* Siyah hap butonlar */
+.tema-butonu,
+.menu-butonu {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--ana-renk);
+  border-radius: var(--kose-hap);
+  background-color: var(--ana-renk);
+  color: var(--buton-yazi);
+}
+
+.menu-butonu {
+  background-color: transparent;
+  color: var(--metin);
+}
+
+.tema-butonu:hover,
+.menu-butonu:hover,
+.tema-butonu:focus,
+.menu-butonu:focus {
+  background-color: var(--ikincil-renk);
+  border-color: var(--ikincil-renk);
+  color: var(--sari-uzeri-yazi);
+}
+
+/* Telefonda gezinme gizli; .acik sinifiyla acilir */
+.ana-nav {
+  display: none;
+  flex-basis: 100%;
+}
+
+.ana-nav.acik {
+  display: block;
+}
+
+.nav-listesi {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-listesi a {
+  display: block;
+  padding: var(--bosluk-kucuk);
+  font-family: "Bai Jamjuree", system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--metin);
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+
+.nav-listesi a:hover,
+.nav-listesi a:focus {
+  background-color: transparent;
+  border-bottom-color: var(--kenarlik);
+}
+
+.nav-listesi a.aktif {
+  border-bottom-color: var(--ikincil-renk);
+}
+
+/* --- Butonlar (hap bicimli) --- */
+.buton {
+  display: inline-block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.65rem 1.5rem;
+  border: 1px solid var(--ana-renk);
+  border-radius: var(--kose-hap);
+  background-color: var(--ana-renk);
+  color: var(--buton-yazi);
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.buton:hover,
+.buton:focus {
+  background-color: var(--ikincil-renk);
+  border-color: var(--ikincil-renk);
+  color: var(--sari-uzeri-yazi);
+}
+
+.buton-ikincil {
+  background-color: transparent;
+  color: var(--metin);
+}
+
+/* --- Karsilama bolumu --- */
+.karsilama {
+  background-image: url("img/karsilama.svg");
+  background-size: cover;
+  background-position: center;
+  min-height: 75vh;
+  padding: var(--bosluk-buyuk) var(--bosluk);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.karsilama-kutu {
+  background-color: var(--karsilama-kutu);
+  padding: var(--bosluk-buyuk) var(--bosluk);
+  border-radius: var(--kose);
+  max-width: 38rem;
+  text-align: center;
+}
+
+/* Sari serit uzerinde kalin italik baslik */
+.karsilama-kutu h1 {
+  display: inline-block;
+  font-size: 2.6rem;
+  font-weight: 700;
+  font-style: italic;
+  padding: 0.1em 0.7em 0.1em 0.5em;
+  background-color: var(--ikincil-renk);
+  color: var(--sari-uzeri-yazi);
+  clip-path: polygon(0 0, 100% 0, 94% 100%, 0 100%);
+}
+
+.slogan {
+  font-family: "Bai Jamjuree", system-ui, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 300;
+}
+
+.karsilama-butonlari {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--bosluk);
+}
+
+/* --- Acik/kapali rozeti --- */
+.rozet {
+  display: inline-block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.3rem 0.9rem;
+  border-radius: var(--kose-hap);
+  border: 1px solid var(--kenarlik);
+}
+
+.rozet-acik {
+  background-color: var(--basari-arka);
+  color: var(--basari);
+  border-color: var(--basari);
+}
+
+.rozet-kapali {
+  background-color: var(--hata-arka);
+  color: var(--hata);
+  border-color: var(--hata);
+}
+
+/* --- Kartlar (ortak gorunum) --- */
+.urun-karti,
+.oneri-karti,
+.mini-kart,
+.ekip-karti,
+.sepet {
+  background-color: var(--kart-arka-plan);
+  border: 1px solid var(--kenarlik);
+  border-radius: var(--kose);
+}
+
+/* --- Neden biz? (Flexbox + flex-wrap) --- */
+.neden-kartlari {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bosluk);
+}
+
+.neden-karti {
+  flex: 1 1 15rem;
+  padding: var(--bosluk-buyuk) var(--bosluk);
+  background-color: var(--bolum-arka);
+  border-top: 4px solid var(--ikincil-renk);
+  border-radius: var(--kose);
+}
+
+.simge {
+  font-size: 2.25rem;
+  margin-bottom: var(--bosluk-kucuk);
+}
+
+/* --- Gunun onerisi --- */
+.oneri-alani {
+  margin-bottom: var(--bosluk);
+}
+
+.oneri-karti {
+  display: grid;
+  overflow: hidden;
+}
+
+.oneri-karti img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.oneri-govde {
+  padding: var(--bosluk-buyuk) var(--bosluk);
+}
+
+.oneri-govde h3 {
+  font-size: 1.75rem;
+  font-weight: 300;
+}
+
+/* --- Sari bant (tam genislik) --- */
+.sari-bant {
+  background-color: var(--ikincil-renk);
+  color: var(--sari-uzeri-yazi);
+}
+
+.sari-bant .kapsayici {
+  padding-top: var(--bosluk-bolum);
+  padding-bottom: var(--bosluk-bolum);
+}
+
+/* --- One cikanlar --- */
+.one-cikanlar-listesi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bosluk);
+}
+
+.mini-kart {
+  flex: 1 1 12rem;
+  max-width: 22rem;
+  overflow: hidden;
+  color: var(--metin);
+  border: none;
+}
+
+.mini-kart img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.mini-kart h3,
+.mini-kart p {
+  padding: 0 var(--bosluk);
+}
+
+.mini-kart h3 {
+  margin-top: var(--bosluk);
+}
+
+/* --- Menu sayfasi duzeni (Grid) --- */
+.menu-duzeni {
+  display: grid;
+  gap: var(--bosluk-buyuk);
+}
+
+.filtre-cubugu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bosluk-kucuk);
+  margin-bottom: var(--bosluk);
+}
+
+.kategori-filtreleri {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bosluk-kucuk);
+}
+
+.filtre-butonu {
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--ana-renk);
+  border-radius: var(--kose-hap);
+  background-color: transparent;
+  color: var(--metin);
+}
+
+.filtre-butonu:hover,
+.filtre-butonu:focus {
+  background-color: var(--ikincil-acik);
+}
+
+.filtre-butonu.secili {
+  background-color: var(--ana-renk);
+  color: var(--buton-yazi);
+}
+
+.arama {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: var(--bosluk);
+  max-width: 28rem;
+}
+
+.ozet-satiri {
+  font-weight: 600;
+  color: var(--soluk-metin);
+}
+
+/* Kartlar: telefonda tek sutun, genis ekranda birden fazla */
+.urun-listesi {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--bosluk);
+}
+
+.urun-karti {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+
+.urun-karti:hover {
+  box-shadow: 0 10px 24px var(--golge);
+}
+
+.urun-gorsel {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.urun-govde {
+  padding: var(--bosluk);
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.urun-aciklama {
+  color: var(--soluk-metin);
+  font-size: 0.9rem;
+  flex-grow: 1;
+}
+
+.urun-alt-satir {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bosluk-kucuk);
+  margin-bottom: var(--bosluk-kucuk);
+}
+
+.urun-fiyat {
+  font-family: "Bai Jamjuree", system-ui, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.etiket-yeni {
+  position: absolute;
+  top: var(--bosluk-kucuk);
+  left: var(--bosluk-kucuk);
+  background-color: var(--ikincil-renk);
+  color: var(--sari-uzeri-yazi);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--kose-hap);
+}
+
+.etiket-vejetaryen {
+  background-color: var(--basari-arka);
+  color: var(--basari);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.15rem 0.6rem;
+  border-radius: var(--kose-hap);
+}
+
+.bos-mesaj {
+  grid-column: 1 / -1;
+  padding: var(--bosluk-buyuk);
+  text-align: center;
+  background-color: var(--bolum-arka);
+  border-radius: var(--kose);
+}
+
+/* --- Sepet --- */
+.sepet {
+  padding: var(--bosluk);
+  align-self: start;
+  border-top: 4px solid var(--ikincil-renk);
+}
+
+.sepet-listesi {
+  list-style: none;
+  margin: 0 0 var(--bosluk);
+  padding: 0;
+}
+
+.sepet-satiri {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bosluk-kucuk);
+  padding: var(--bosluk-kucuk) 0;
+  border-bottom: 1px solid var(--kenarlik);
+}
+
+.sepet-urun-adi {
+  flex-basis: 100%;
+  font-weight: 600;
+}
+
+.adet-kontrol {
+  display: flex;
+  align-items: center;
+  gap: var(--bosluk-kucuk);
+}
+
+.sepet-adet {
+  min-width: 1.5rem;
+  text-align: center;
+}
+
+.satir-toplami {
+  margin-left: auto;
+  font-weight: 700;
+}
+
+.sepet-butonu {
+  font-size: 0.9rem;
+  min-width: 2rem;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--ana-renk);
+  border-radius: var(--kose-hap);
+  background-color: transparent;
+  color: var(--metin);
+}
+
+.sepet-butonu:hover,
+.sepet-butonu:focus {
+  background-color: var(--ana-renk);
+  color: var(--buton-yazi);
+}
+
+.cikar-butonu {
+  border-color: var(--hata);
+}
+
+.sepet-bos {
+  color: var(--soluk-metin);
+}
+
+.sepet-toplam {
+  font-family: "Bai Jamjuree", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.sepet-uyari {
+  color: var(--hata);
+  font-weight: 600;
+}
+
+.sepet-uyari:empty {
+  display: none;
+}
+
+/* --- Hakkimizda --- */
+.hakkinda-duzeni {
+  display: grid;
+  gap: var(--bosluk-buyuk);
+  margin-bottom: var(--bosluk-buyuk);
+}
+
+.hikaye {
+  margin-bottom: var(--bosluk-bolum);
+}
+
+.hikaye-gorseli {
+  width: 100%;
+  max-width: 34rem;
+  border-radius: var(--kose);
+  margin-bottom: var(--bosluk);
+}
+
+.adim-listesi li,
+.deger-listesi li {
+  margin-bottom: var(--bosluk-kucuk);
+}
+
+.adim-listesi li::marker {
+  font-weight: 700;
+}
+
+.deger-listesi li::marker {
+  color: var(--ikincil-renk);
+}
+
+.onemli-tarihler {
+  background-color: var(--bolum-arka);
+  border-left: 4px solid var(--ikincil-renk);
+  border-radius: var(--kose);
+  padding: var(--bosluk);
+  align-self: start;
+}
+
+.tarih-listesi {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tarih-listesi li {
+  padding: var(--bosluk-kucuk) 0;
+  border-bottom: 1px solid var(--kenarlik);
+}
+
+/* Galeri: Grid, ayni yukseklik, oran bozulmadan */
+.galeri {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: var(--bosluk);
+}
+
+.galeri img {
+  width: 100%;
+  height: 12rem;
+  object-fit: cover;
+  border-radius: var(--kose);
+  border: 3px solid transparent;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.galeri img:hover {
+  border-color: var(--ikincil-renk);
+  box-shadow: 0 10px 24px var(--golge);
+  transform: scale(1.03);
+}
+
+/* Ekip kartlari: Flexbox */
+.ekip-kartlari {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--bosluk);
+  margin-bottom: var(--bosluk);
+}
+
+.ekip-karti {
+  flex: 1 1 14rem;
+  padding: var(--bosluk-buyuk) var(--bosluk);
+  text-align: center;
+  background-color: var(--bolum-arka);
+  border: none;
+}
+
+.ekip-karti img {
+  width: 8rem;
+  height: 8rem;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid var(--ikincil-renk);
+  margin: 0 auto var(--bosluk);
+}
+
+/* --- Iletisim ve form --- */
+.iletisim-duzeni {
+  display: grid;
+  gap: var(--bosluk-buyuk);
+  margin-bottom: var(--bosluk-buyuk);
+}
+
+.iletisim-bilgileri,
+.rezervasyon {
+  background-color: var(--bolum-arka);
+  border-radius: var(--kose);
+  padding: var(--bosluk-buyuk) var(--bosluk);
+}
+
+.iletisim-bilgileri {
+  border-top: 4px solid var(--ikincil-renk);
+}
+
+.rezervasyon-formu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk);
+}
+
+.form-alani {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.form-satiri {
+  display: grid;
+  gap: var(--bosluk);
+}
+
+.onay-alani {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--bosluk-kucuk);
+}
+
+.onay-alani input {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+  accent-color: var(--ana-renk);
+}
+
+.onay-alani label {
+  font-weight: 400;
+}
+
+.not-sayaci {
+  font-size: 0.85rem;
+  color: var(--soluk-metin);
+  text-align: right;
+  margin: 0;
+}
+
+/* Hatali alanlar kirmizi kenarlik, hatali sayac kirmizi yazi */
+input.hatali,
+textarea.hatali {
+  border: 2px solid var(--hata);
+  background-color: var(--hata-arka);
+}
+
+.not-sayaci.hatali {
+  color: var(--hata);
+  font-weight: 700;
+}
+
+.hata-listesi {
+  margin: 0;
+  padding: var(--bosluk) var(--bosluk) var(--bosluk) var(--bosluk-buyuk);
+  background-color: var(--hata-arka);
+  color: var(--hata);
+  border-left: 4px solid var(--hata);
+  border-radius: var(--kose);
+}
+
+.hata-listesi:empty {
+  display: none;
+}
+
+.onay-mesaji {
+  margin-top: var(--bosluk);
+  padding: var(--bosluk);
+  background-color: var(--basari-arka);
+  color: var(--basari);
+  border-left: 4px solid var(--basari);
+  border-radius: var(--kose);
+  font-weight: 600;
+}
+
+.onay-mesaji:empty {
+  display: none;
+}
+
+.talep-listesi {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--bosluk-kucuk);
+}
+
+.talep {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bosluk-kucuk);
+  padding: var(--bosluk);
+  background-color: var(--bolum-arka);
+  border-left: 4px solid var(--ikincil-renk);
+  border-radius: var(--kose);
+}
+
+.talep-bilgi p {
+  margin: 0;
+}
+
+.talep-baslik {
+  font-weight: 600;
+}
+
+.talep-notu {
+  color: var(--soluk-metin);
+}
+
+.talep-bos {
+  color: var(--soluk-metin);
+}
+
+/* --- Alt bilgi: siyah zemin --- */
+.alt-bilgi {
+  margin-top: 0;
+  background-color: var(--alt-bilgi-arka);
+  color: var(--alt-bilgi-yazi);
+  font-size: 0.9rem;
+}
+
+.alt-bilgi-ic {
+  padding-top: var(--bosluk-buyuk);
+  padding-bottom: var(--bosluk-buyuk);
+}
+
+.alt-bilgi-ic p,
+.alt-bilgi-ic address {
+  margin: 0 0 var(--bosluk-kucuk);
+}
+
+.kimlik-satiri {
+  font-weight: 700;
+  color: var(--ikincil-renk);
+}
+
+/* =========================================================
+   5. MEDYA SORGULARI (once mobil: genis ekranlar min-width ile)
+   ========================================================= */
+@media (min-width: 768px) {
+  h1 {
+    font-size: 3rem;
+  }
+
+  h2 {
+    font-size: 2.5rem;
+  }
+
+  .karsilama-kutu h1 {
+    font-size: 3.5rem;
+  }
+
+  .logo {
+    font-size: 1.35rem;
+    letter-spacing: 0.08em;
+  }
+
+  .tema-butonu {
+    font-size: 0.85rem;
+    padding: 0.45rem 1rem;
+  }
+
+  /* Genis ekranda ☰ butonu gizlenir, baglantilar yan yana durur */
+  .menu-butonu {
+    display: none;
+  }
+
+  .ana-nav {
+    display: block;
+    flex-basis: auto;
+    order: 1;
+    margin-left: auto;
+  }
+
+  .ust-butonlar {
+    order: 2;
+  }
+
+  .nav-listesi {
+    flex-direction: row;
+    gap: var(--bosluk);
+  }
+
+  .oneri-karti {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+
+  .form-satiri {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hakkinda-duzeni {
+    grid-template-columns: minmax(0, 1fr) 16rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Menu sayfasi: kartlar solda, sepet sagda ayri bir sutun */
+  .menu-duzeni {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    align-items: start;
+  }
+
+  .sepet {
+    position: sticky;
+    top: 5rem;
+  }
+
+  .hakkinda-duzeni {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+  }
+
+  .iletisim-duzeni {
+    grid-template-columns: 1fr 2fr;
+    align-items: start;
+  }
+}
