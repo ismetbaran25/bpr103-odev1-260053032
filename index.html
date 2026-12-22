@@ -1,44 +1,94 @@
 <!DOCTYPE html>
 <html lang="tr">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ana Sayfa - Hamster Kafe</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ana Sayfa – Steel Series</title>
+  <meta name="description" content="Alanya sahilinde kahve, tatlı ve deniz manzarası: Steel Series.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:ital,wght@0,300;0,600;0,700;1,700&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/anasayfa.js"></script>
 </head>
-
 <body>
-    <header class="ust-cubuk">
+  <header class="ust-cubuk">
+    <div class="ust-cubuk-ic">
+      <a class="logo" href="index.html" lang="en">Steel Series</a>
+      <div class="ust-butonlar">
+        <button class="tema-butonu" type="button">Koyu tema</button>
+        <button class="menu-butonu" type="button" aria-expanded="false" aria-controls="ana-gezinme">☰ Sayfalar</button>
+      </div>
+      <nav class="ana-nav" id="ana-gezinme" aria-label="Ana gezinme">
+        <ul class="nav-listesi">
+          <li><a class="aktif" href="index.html" aria-current="page">Ana Sayfa</a></li>
+          <li><a href="menu.html">Menü <span class="sepet-adedi">(0)</span></a></li>
+          <li><a href="hakkimizda.html">Hakkımızda</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
+  <main>
+    <section class="karsilama">
+      <div class="karsilama-kutu">
+        <h1>Steel Series</h1>
+        <p class="slogan">Kahven sıcak, deniz serin, dalgalar hep yanında.</p>
+        <p class="rozet">Saat kontrol ediliyor…</p>
+        <div class="karsilama-butonlari">
+          <a class="buton" href="menu.html">Menüyü incele</a>
+          <a class="buton buton-ikincil" href="iletisim.html">Masa ayırt</a>
+        </div>
+      </div>
+    </section>
 
-        <a href="index.html" class="logo">🐹 Hamster Kafe</a>
-        <button class="menu-butonu">☰ Sayfalar</button>
-        <button class="tema-butonu">Koyu tema</button>
-        <nav class="gezinme">
-            <ul>
-                <li><a href="index.html" class="aktif">Ana Sayfa</a></li>
-                <li><a href="menu.html">Menü</a></li>
-                <li><a href="hakkimizda.html">Hakkımızda</a></li>
-                <li><a href="iletisim.html">İletişim</a></li>
-            </ul>
-        </nav>
-    </header>
-    <main>
-        <section class="karsilama">
-            <div class="karsilama-kutusu">
-                <h1>Hamster Kafe</h1>
-                <p>Denize karşı, yanakları dolduran lezzetler.</p>
-                <a href="menu.html" class="buton">Menüyü incele</a>
-                <a href="iletisim.html" class="buton">Masa ayırt</a>
-            </div>
-        </section>
-    </main>
+    <div class="kapsayici">
+      <section class="bolum">
+        <h2>Neden biz?</h2>
+        <div class="neden-kartlari">
+          <article class="neden-karti">
+            <p class="simge" aria-hidden="true">🌊</p>
+            <h3>Denize sıfır</h3>
+            <p>Masalarımız kumun üzerinde; kahvenizi dalga sesleri eşliğinde içersiniz.</p>
+          </article>
+          <article class="neden-karti">
+            <p class="simge" aria-hidden="true">🫘</p>
+            <h3>Taze kavrum</h3>
+            <p>Çekirdeklerimizi her hafta küçük partiler halinde kendimiz kavuruyoruz.</p>
+          </article>
+          <article class="neden-karti">
+            <p class="simge" aria-hidden="true">🍋</p>
+            <h3>Yerel ürünler</h3>
+            <p>Limonatadan smoothie'ye kadar meyvelerimiz Alanya bahçelerinden gelir.</p>
+          </article>
+        </div>
+      </section>
 
-    <footer class="alt-bilgi">
-        <p>Adres: Kleopatra Plajı, Alanya / Antalya</p>
-        <p>Çalışma saatleri: Her gün 08.00 – 23.00</p>
-        <p>BPR103 Ödev 1 | İsmet Baran Kargaoğlu | 260053032</p>
-    </footer>
+      <section class="bolum">
+        <h2>Günün önerisi</h2>
+        <div class="oneri-alani"></div>
+        <button class="buton baska-oner" type="button">Başka öner</button>
+      </section>
+
+    </div>
+
+    <section class="sari-bant">
+      <div class="kapsayici">
+        <h2>Öne çıkanlar</h2>
+        <p>Menümüze yeni katılan lezzetler:</p>
+        <div class="one-cikanlar-listesi"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="alt-bilgi">
+    <div class="kapsayici alt-bilgi-ic">
+      <address>Steel Series · Güllerpınarı Mah. Atatürk Cad. No: 12, Alanya / Antalya</address>
+      <p>Çalışma saatleri: Her gün 08.00 – 23.00</p>
+      <p class="kimlik-satiri">BPR103 Ödev 1 | İsmet Baran Kargaoğlu | 260053032</p>
+    </div>
+  </footer>
 </body>
-
 </html>

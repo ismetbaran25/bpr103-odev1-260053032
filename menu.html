@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menü – Steel Series</title>
+  <meta name="description" content="Steel Series menüsü: kahveler, soğuk içecekler, atıştırmalıklar ve tatlılar.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:ital,wght@0,300;0,600;0,700;1,700&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/menu.js"></script>
+</head>
+<body>
+  <header class="ust-cubuk">
+    <div class="ust-cubuk-ic">
+      <a class="logo" href="index.html" lang="en">Steel Series</a>
+      <div class="ust-butonlar">
+        <button class="tema-butonu" type="button">Koyu tema</button>
+        <button class="menu-butonu" type="button" aria-expanded="false" aria-controls="ana-gezinme">☰ Sayfalar</button>
+      </div>
+      <nav class="ana-nav" id="ana-gezinme" aria-label="Ana gezinme">
+        <ul class="nav-listesi">
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a class="aktif" href="menu.html" aria-current="page">Menü <span class="sepet-adedi">(0)</span></a></li>
+          <li><a href="hakkimizda.html">Hakkımızda</a></li>
+          <li><a href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="kapsayici">
+    <h1>Menümüz</h1>
+    <p class="sayfa-giris">Kategori seçin, arayın, beğendiklerinizi sepete ekleyin.</p>
+
+    <div class="menu-duzeni">
+      <section class="menu-urunleri">
+        <h2>Ürünler</h2>
+
+        <div class="filtre-cubugu">
+          <div class="kategori-filtreleri"></div>
+          <button class="filtre-butonu vejetaryen-butonu" type="button" aria-pressed="false">Yalnızca vejetaryen</button>
+        </div>
+
+        <div class="arama">
+          <label for="arama">Menüde ara</label>
+          <input class="arama-kutusu" type="search" id="arama" placeholder="ör. çikolata">
+        </div>
+
+        <p class="ozet-satiri" aria-live="polite"></p>
+        <div class="urun-listesi"></div>
+      </section>
+
+      <aside class="sepet">
+        <h2>Sepetim</h2>
+        <ul class="sepet-listesi"></ul>
+        <p class="sepet-toplam"></p>
+        <p class="sepet-uyari" aria-live="polite"></p>
+        <button class="buton buton-ikincil sepeti-bosalt" type="button">Sepeti boşalt</button>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="alt-bilgi">
+    <div class="kapsayici alt-bilgi-ic">
+      <address>Steel Series · Güllerpınarı Mah. Atatürk Cad. No: 12, Alanya / Antalya</address>
+      <p>Çalışma saatleri: Her gün 08.00 – 23.00</p>
+      <p class="kimlik-satiri">BPR103 Ödev 1 | İsmet Baran Kargaoğlu | 260053032</p>
+    </div>
+  </footer>
+</body>
+</html>

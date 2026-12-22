@@ -1,2 +1,6 @@
+# Isletim sistemi dosyalari
 .DS_Store
 Thumbs.db
+
+# Editor ayarlari
+.vscode/
