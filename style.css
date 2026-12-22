@@ -341,7 +341,7 @@ label {
 
 /* --- Karsilama bolumu --- */
 .karsilama {
-  background-image: url("img/karsilama.jpg");
+  background-image: url("img/karsilama.svg");
   background-size: cover;
   background-position: center;
   min-height: 75vh;
