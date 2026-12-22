@@ -8,7 +8,7 @@
 - Ödev Adı: Sahil Kafesi Web Sitesi
 - Öğrenci Adı Soyadı: İsmet Baran Kargaoğlu
 - Öğrenci No: 260053032
-- Program:
+- Program: Bilgisayar Programcılığı
 - GitHub Kullanıcı Adı: ismetbaran25
 - GitHub Repo Linki: https://github.com/ismetbaran25/bpr103-odev1-260053032
 - Yayın Adresi: https://ismetbaran25.github.io/bpr103-odev1-260053032/
